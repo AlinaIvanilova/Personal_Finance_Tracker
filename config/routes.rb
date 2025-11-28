@@ -13,6 +13,9 @@ Rails.application.routes.draw do
   # Defines the root path route ("/")
   # root "posts#index"
 
+  resources :categories
+  resources :transactions
+
 
   root to: "transactions#index"
 end

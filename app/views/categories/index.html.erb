@@ -1,0 +1,13 @@
+<h1>Categories</h1>
+
+<%= link_to "New Category", new_category_path %>
+
+<ul>
+  <% @categories.each do |cat| %>
+    <li>
+      <%= cat.name %>
+      <%= link_to "Edit", edit_category_path(cat) %>
+      <%= link_to "Delete", category_path(cat), method: :delete, data: { confirm: "Are you sure?" } %>
+    </li>
+  <% end %>
+</ul>

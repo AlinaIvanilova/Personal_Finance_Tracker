@@ -1,0 +1,24 @@
+<h1>Your Transactions</h1>
+
+<%= link_to "Add Transaction", new_transaction_path %>
+
+<ul>
+  <% @transactions.each do |t| %>
+    <li>
+      <strong><%= t.amount %> грн</strong> —
+      <%= t.category&.name %> —
+      <%= t.date %><br>
+
+      <%= t.description %><br>
+
+      <%= link_to "Delete", transaction_path(t),
+                  method: :delete,
+                  data: { confirm: "Are you sure?" } %>
+    </li>
+  <% end %>
+</ul>
+
+<h2>Statistics</h2>
+<p><strong>Today:</strong> <%= @today_sum %> грн</p>
+<p><strong>This Week:</strong> <%= @week_sum %> грн</p>
+<p><strong>This Month:</strong> <%= @month_sum %> грн</p>
